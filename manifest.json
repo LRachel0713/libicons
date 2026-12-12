@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "My Icon Library",
+  "updatedAt": "2026-12-12",
+  "icons": [
+    {
+      "id": "home",
+      "name": "Home",
+      "category": "Navigation",
+      "type": "svg",
+      "path": "icons/home.svg",
+      "keywords": ["home", "house", "首页", "房子"]
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "category": "Navigation",
+      "type": "svg",
+      "path": "icons/search.svg",
+      "keywords": ["search", "find", "搜索", "查找"]
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "category": "Navigation",
+      "type": "svg",
+      "path": "icons/settings.svg",
+      "keywords": ["settings", "gear", "设置", "齿轮"]
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "category": "Actions",
+      "type": "svg",
+      "path": "icons/heart.svg",
+      "keywords": ["heart", "like", "收藏", "喜欢"]
+    }
+  ]
+}
