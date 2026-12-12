@@ -6,7 +6,6 @@
     {
       "id": "home",
       "name": "Home",
-      "category": "Navigation",
       "type": "svg",
       "path": "icons/home.svg",
       "keywords": [
@@ -14,12 +13,12 @@
         "house",
         "首页",
         "房子"
-      ]
+      ],
+      "catId": "navigation"
     },
     {
       "id": "search",
       "name": "Search",
-      "category": "Navigation",
       "type": "svg",
       "path": "icons/search.svg",
       "keywords": [
@@ -27,12 +26,12 @@
         "find",
         "搜索",
         "查找"
-      ]
+      ],
+      "catId": "navigation"
     },
     {
       "id": "settings",
       "name": "Settings",
-      "category": "Navigation",
       "type": "svg",
       "path": "icons/settings.svg",
       "keywords": [
@@ -40,12 +39,12 @@
         "gear",
         "设置",
         "齿轮"
-      ]
+      ],
+      "catId": "navigation"
     },
     {
       "id": "heart",
       "name": "Heart",
-      "category": "Actions",
       "type": "svg",
       "path": "icons/heart.svg",
       "keywords": [
@@ -53,18 +52,8 @@
         "like",
         "收藏",
         "喜欢"
-      ]
-    },
-    {
-      "id": "dark_mode",
-      "name": "深色模式",
-      "category": "",
-      "type": "svg",
-      "path": "icons/dark_mode.svg",
-      "keywords": [
-        "dark_mode",
-        "模式"
-      ]
+      ],
+      "catId": "actions"
     }
   ]
 }

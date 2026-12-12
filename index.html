@@ -3,63 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Icon Swapper · 图标库管理后台</title>
+<title>LibIcons · 图标库管理后台</title>
 <style>
   :root {
     --fg: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f9fafb;
-    --card: #ffffff; --accent: #2563eb; --danger: #dc2626; --ok: #059669;
+    --card: #ffffff; --surface: #ffffff; --surface-alt: #f3f4f6;
+    --accent: #1055ff; --accent-soft: #e8eeff; --on-accent: #ffffff;
+    --danger: #dc2626; --ok: #059669; --on-ok: #ffffff;
+    --nav-bg: #ffffff; --nav-fg: #374151; --nav-title: #111827;
+    --nav-muted: #6b7280; --nav-hover: #f3f4f6; --nav-line: #e5e7eb;
+    --nav-glass: rgba(255,255,255,.82); --surface-glass: rgba(255,255,255,.78);
+    --glow-1: rgba(16,85,255,.10); --glow-2: rgba(139,92,246,.07);
+    --comp-bg: #f3e8ff; --comp-fg: #7e22ce;
+    --shadow: rgba(16,85,255,.10); --drag-bg: #eef3ff; --hover-line: #c7cbd1;
+    --dot-off: #6b7280;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fg: #e5e7eb; --muted: #9ca3af; --line: #374151; --bg: #111827;
+      --card: #1f2937; --surface: #1f2937; --surface-alt: #374151;
+      --accent: #3d6eff; --accent-soft: rgba(16,85,255,.20); --on-accent: #ffffff;
+      --danger: #f87171; --ok: #34d399; --on-ok: #111827;
+      --nav-bg: #0b1120; --nav-fg: #cbd5e1; --nav-title: #ffffff;
+      --nav-muted: #94a3b8; --nav-hover: #1e293b; --nav-line: #1e293b;
+      --nav-glass: rgba(11,17,32,.72); --surface-glass: rgba(31,41,55,.72);
+      --glow-1: rgba(16,85,255,.22); --glow-2: rgba(192,132,252,.08);
+      --comp-bg: rgba(192,132,252,.16); --comp-fg: #d8b4fe;
+      --shadow: rgba(0,0,0,.35); --drag-bg: rgba(16,85,255,.22); --hover-line: #4b5563;
+      --dot-off: #6b7280;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fg: #e5e7eb; --muted: #9ca3af; --line: #374151; --bg: #111827;
+    --card: #1f2937; --surface: #1f2937; --surface-alt: #374151;
+    --accent: #3d6eff; --accent-soft: rgba(16,85,255,.20); --on-accent: #ffffff;
+    --danger: #f87171; --ok: #34d399; --on-ok: #111827;
+    --nav-bg: #0b1120; --nav-fg: #cbd5e1; --nav-title: #ffffff;
+    --nav-muted: #94a3b8; --nav-hover: #1e293b; --nav-line: #1e293b;
+    --nav-glass: rgba(11,17,32,.72); --surface-glass: rgba(31,41,55,.72);
+    --glow-1: rgba(16,85,255,.22); --glow-2: rgba(192,132,252,.08);
+    --comp-bg: rgba(192,132,252,.16); --comp-fg: #d8b4fe;
+    --shadow: rgba(0,0,0,.35); --drag-bg: rgba(16,85,255,.22); --hover-line: #4b5563;
+    --dot-off: #6b7280;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--fg); background: var(--bg); font-size: 14px; line-height: 1.5;
+    color: var(--fg); font-size: 14px; line-height: 1.5;
+    background: radial-gradient(1000px 600px at 12% -10%, var(--glow-1), transparent 60%),
+                radial-gradient(900px 600px at 100% 110%, var(--glow-2), transparent 60%), var(--bg);
+    background-attachment: fixed;
   }
-  .app { display: flex; height: 100vh; min-height: 100vh; }
+  .app { display: flex; flex-direction: column; height: 100vh; min-height: 100vh; }
 
-  /* ---------- 侧边栏 ---------- */
-  .sidebar {
-    width: 208px; flex-shrink: 0; background: #111827; color: #d1d5db;
-    display: flex; flex-direction: column;
+  /* ---------- 顶部栏（品牌 + 菜单 + 状态 + 操作） ---------- */
+  .topbar {
+    min-height: 64px; flex-shrink: 0; background: var(--surface-glass);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 22px; padding: 0 24px; flex-wrap: wrap;
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
   }
   .brand {
-    display: flex; align-items: center; gap: 10px; padding: 20px 16px;
-    border-bottom: 1px solid rgba(255,255,255,.08); font-weight: 600; color: #fff; font-size: 14px;
+    display: flex; align-items: center; gap: 8px; font-weight: 600;
+    color: var(--nav-title); font-size: 15px; white-space: nowrap;
   }
   .brand .logo {
-    width: 32px; height: 32px; border-radius: 8px; background: var(--accent);
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, #1055ff, #6a5cff); color: #fff;
     display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(16,85,255,.28);
   }
-  .brand small { display: block; font-weight: 400; font-size: 11px; color: #9ca3af; }
-  .nav { padding: 12px 10px; flex: 1; }
+  .brand .badge {
+    font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 4px;
+    background: var(--surface-alt); color: var(--muted); letter-spacing: .3px;
+  }
+  .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
   .nav-item {
-    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-    padding: 10px 12px; margin-bottom: 3px; border: none; border-radius: 7px;
-    background: transparent; color: #d1d5db; font-size: 13px; cursor: pointer;
+    position: relative; white-space: nowrap;
+    padding: 7px 14px; border: none; background: transparent;
+    color: var(--nav-fg); font-size: 13px; cursor: pointer;
   }
-  .nav-item:hover { background: #1f2937; color: #fff; }
-  .nav-item.active { background: var(--accent); color: #fff; }
-  .nav-item .ico { width: 16px; text-align: center; font-size: 14px; opacity: .9; }
-  .side-foot { padding: 14px 16px; border-top: 1px solid #1f2937; font-size: 11px; color: #9ca3af; }
-  .conn { display: flex; align-items: center; gap: 7px; color: #d1d5db; font-size: 12px; margin-bottom: 4px; }
-  .conn .dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; }
+  .nav-item:hover { color: var(--accent); }
+  .nav-item.active { color: var(--accent); font-weight: 600; }
+  .top-actions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .icon-btn {
+    width: 34px; height: 34px; padding: 0; border: none; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+    background: transparent; color: var(--nav-fg);
+  }
+  .icon-btn:hover { background: var(--nav-hover); color: var(--accent); }
+  .conn { display: flex; align-items: center; gap: 6px; color: var(--nav-fg); font-size: 12px; }
+  .conn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dot-off); }
   .conn.on .dot { background: #34d399; }
   .conn.off .dot { background: #f87171; }
-  .side-foot small { display: block; line-height: 1.4; word-break: break-all; }
+
+  /* ---------- 管理员登录 ---------- */
+  .auth-area { display: flex; align-items: center; gap: 8px; }
+  .auth-btn {
+    padding: 6px 13px; font-size: 12px; border-radius: 999px;
+    background: transparent; border: 1px solid var(--line); color: var(--nav-fg);
+  }
+  .auth-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .auth-btn.soft { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
+  .auth-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ok); }
+  .auth-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  body:not(.is-admin) .auth-only { display: none !important; }
+  body.is-admin .auth-guest { display: none !important; }
+  /* 普通用户导航只保留「图标库」，并隐藏上传相关的命名控件 */
+  body:not(.is-admin) .nav-item:not([data-page="icons"]) { display: none; }
+  body:not(.is-admin) .ph-right .up-group:first-child { display: none; }
+
+  .modal-mask {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(17,24,39,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .modal {
+    width: 340px; max-width: 100%; background: var(--card);
+    border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+    box-shadow: 0 20px 60px var(--shadow);
+  }
+  .modal h3 { margin: 0 0 6px; font-size: 16px; }
+  .modal .sub { margin: 0 0 20px; font-size: 12px; color: var(--muted); }
+  .modal .form-row { margin-bottom: 14px; }
+  .modal .remember {
+    display: flex; align-items: center; gap: 7px; font-size: 12px;
+    color: var(--muted); margin: 0; cursor: pointer;
+  }
+  .modal .remember input { width: auto; }
+  .modal .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .modal .modal-actions button { flex: 1; }
+  .modal .msg { min-height: 18px; font-size: 12px; }
 
   /* ---------- 主区 ---------- */
-  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .topbar {
-    height: 62px; flex-shrink: 0; background: #fff; border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .content { flex: 1; overflow-y: auto; padding: 20px 0 60px; }
+  .page-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    margin-bottom: 16px; flex-wrap: wrap;
   }
-  .topbar h1 { margin: 0; font-size: 17px; }
-  .content { flex: 1; overflow-y: auto; padding: 24px 28px 60px; }
+  .page-head .ph-left { display: flex; align-items: baseline; gap: 10px; }
+  .page-head h1 { margin: 0; font-size: 17px; }
+  .page-head .ph-count { font-size: 12px; color: var(--muted); }
+  .page-head .ph-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .page-head .up-group label { font-size: 12px; color: var(--muted); }
+  .page-head .up-group select { width: 110px; padding: 6px 30px 6px 10px; }
   .page { display: none; }
   .page.active { display: block; }
 
+  /* 内容宽度：图标库满宽；其他页面最大 1200px 居中，左右外边距 24px */
+  .content > .page-head, .content > .page { padding-left: 28px; padding-right: 28px; }
+  .content.narrow > .page-head, .content.narrow > .page {
+    max-width: 1200px; margin-left: auto; margin-right: auto;
+    padding-left: 24px; padding-right: 24px;
+  }
+
   .card {
-    background: var(--card); border: 1px solid var(--line);
+    background: var(--surface-glass); border: 1px solid var(--line);
     border-radius: 10px; padding: 20px; margin-bottom: 18px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
   .card h2 { margin: 0 0 14px; font-size: 15px; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; }
@@ -67,34 +169,73 @@
   label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   input, select {
     width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px;
-    font-size: 13px; font-family: inherit; background: #fff; color: var(--fg);
+    font-size: 13px; font-family: inherit; background: var(--surface); color: var(--fg);
+  }
+  select {
+    -webkit-appearance: none; appearance: none; padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
   }
   input:focus, select:focus { outline: none; border-color: var(--accent); }
   .form-row { margin-bottom: 12px; }
   .actions { display: flex; gap: 10px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
   button {
     font-family: inherit; font-size: 13px; cursor: pointer; border-radius: 7px;
-    padding: 9px 16px; border: 1px solid var(--line); background: #fff; color: var(--fg);
+    padding: 9px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
   }
-  button:hover { border-color: #c7cbd1; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:hover { border-color: var(--hover-line); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   button.primary:hover { filter: brightness(.95); }
   button.danger { color: var(--danger); }
   button:disabled { opacity: .5; cursor: not-allowed; }
-  .note { font-size: 12px; color: var(--muted); background: #f3f4f6; padding: 10px 12px; border-radius: 7px; }
+  .note { font-size: 12px; color: var(--muted); background: var(--surface-alt); padding: 10px 12px; border-radius: 7px; }
   .msg { font-size: 13px; min-height: 20px; margin-top: 10px; }
   .msg.ok { color: var(--ok); }
   .msg.err { color: var(--danger); }
-  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  code { background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
 
-  /* ---------- 图标库页：顶部搜索 + 统计 + 宫格 ---------- */
-  .toolbar {
-    background: #fff; border: 1px solid var(--line); border-radius: 10px;
-    padding: 16px 18px; margin-bottom: 18px;
+  /* ---------- 图标库：分类 tag 过滤 ---------- */
+  .cat-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .cat-tags .ct-item {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface-alt);
+    color: var(--muted); font-size: 12px; cursor: pointer; transition: all .15s;
   }
-  .toolrow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .cat-tags .ct-item:hover { border-color: var(--accent); color: var(--accent); }
+  .cat-tags .ct-item.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+  .cat-tags .ct-item .n { font-size: 11px; opacity: .75; }
+
+  /* ---------- 图标库页（IconPark 风格） ---------- */
+  .toolbar {
+    background: var(--surface-glass); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 20px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .toolrow { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .toolrow .search { flex: 1; min-width: 260px; }
-  .toolrow select { width: 150px; }
+  .toolrow .search input {
+    border-radius: 20px; padding: 10px 16px; background: var(--surface-alt); border-color: transparent;
+  }
+  .toolrow .search input:focus { background: var(--surface); border-color: var(--accent); }
+  .size-ctrl { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .size-ctrl input[type=range] { width: 92px; padding: 0; accent-color: var(--accent); }
+  .size-ctrl b { color: var(--fg); font-weight: 500; min-width: 20px; }
+  .view-sw { display: flex; gap: 2px; background: var(--surface-alt); padding: 3px; border-radius: 8px; }
+  .view-sw button {
+    border: none; background: transparent; padding: 5px 10px; border-radius: 6px;
+    font-size: 14px; color: var(--muted); line-height: 1;
+  }
+  .view-sw button.on { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px var(--shadow); }
+  .cat-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;
+    padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  .cat-tabs button {
+    padding: 5px 14px; border-radius: 16px; font-size: 12px;
+    background: var(--surface-alt); border-color: transparent; color: var(--muted);
+  }
+  .cat-tabs button:hover { color: var(--accent); }
+  .cat-tabs button.on { background: var(--accent); color: var(--on-accent); }
   .stats {
     display: flex; gap: 22px; flex-wrap: wrap; margin-top: 14px;
     padding-top: 14px; border-top: 1px solid var(--line);
@@ -102,29 +243,32 @@
   .stats .item { font-size: 12px; color: var(--muted); }
   .stats .item b { font-size: 17px; color: var(--fg); font-weight: 600; margin-right: 4px; }
 
-  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
   .tile {
-    background: #fff; border: 1px solid var(--line); border-radius: 10px;
-    padding: 14px 10px 12px; text-align: center; position: relative;
-    transition: border-color .12s, box-shadow .12s;
+    background: var(--surface-glass); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 10px 12px; text-align: center; position: relative;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   }
-  .tile:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(37,99,235,.08); }
-  .tile .preview { height: 46px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .tile:hover {
+    border-color: var(--accent); box-shadow: 0 6px 20px var(--shadow); transform: translateY(-2px);
+  }
+  .tile.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .tile .pick {
+    position: absolute; top: 8px; left: 8px; width: 16px; height: 16px; margin: 0;
+    accent-color: var(--accent); cursor: pointer;
+  }
+  .dl-bar {
+    display: flex; align-items: center; gap: 12px; white-space: nowrap; flex-shrink: 0;
+  }
+  .dl-bar .dl-link { border: none; background: transparent; color: var(--accent); padding: 4px 0; font-size: 12px; }
+  .dl-bar .dl-link:hover { text-decoration: underline; }
+  .dl-bar .dl-count { font-size: 12px; color: var(--muted); }
+  .dl-bar button.ok { padding: 7px 16px; }
+  .tile .preview { height: 58px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
   .tile .preview img { width: 36px; height: 36px; object-fit: contain; }
   .tile .name {
-    font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .tile .id {
-    font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px;
-  }
-  .tile .meta { margin-top: 8px; display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
-  .tile .tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #eff6ff; color: var(--accent); }
-  .tile .tag.comp { background: #f3e8ff; color: #7e22ce; }
-  .tile .tag.cat { background: #f3f4f6; color: var(--muted); }
-  .tile .del {
-    position: absolute; top: 6px; right: 6px; padding: 2px 7px; font-size: 11px;
-    color: var(--danger); background: #fff; line-height: 1.4;
+    font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .empty { color: var(--muted); padding: 40px; text-align: center; grid-column: 1/-1; }
 
@@ -132,64 +276,225 @@
   .pager .info { font-size: 12px; color: var(--muted); }
   .pager .pages { display: flex; gap: 4px; align-items: center; }
   .pager .pages button { padding: 5px 10px; font-size: 12px; min-width: 32px; }
-  .pager .pages button.cur { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .pager .pages button.cur { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .pager .pages span { color: var(--muted); padding: 0 3px; }
+
+  /* ---------- 图标库：主区 + 右侧详情面板 ---------- */
+  .library-layout { display: flex; gap: 18px; align-items: flex-start; }
+  .library-main { flex: 1; min-width: 0; }
+
+  /* ---------- 分类管理页 ---------- */
+  .cat-add { display: flex; gap: 8px; margin-bottom: 16px; }
+  .cat-add input { flex: 1; }
+  .cat-list { display: flex; flex-direction: column; gap: 8px; }
+  .cat-row {
+    display: flex; align-items: center; gap: 10px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+  }
+  .cat-row .cname { flex: 1; font-size: 13px; }
+  .cat-row .cname input { width: 100%; padding: 5px 8px; }
+  .cat-row .cnum { font-size: 11px; color: var(--muted); }
+  .cat-row button { padding: 5px 12px; font-size: 12px; }
+
+  @media (max-width: 1024px) {
+    .library-layout { flex-wrap: wrap; }
+  }
+
+  /* ---------- 上传页：分组 + 拖拽 + 缩略图列表 ---------- */
+  .upload-wrap { width: 100%; }
+  .up-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .up-head h2 { margin: 0; }
+  .up-group { display: flex; align-items: center; gap: 8px; }
+  .up-group label { margin: 0; white-space: nowrap; }
+  .up-group select { width: 150px; }
+  .dropzone {
+    background: var(--surface); border: 1px dashed var(--line); border-radius: 10px;
+    padding: 28px 20px; text-align: center; transition: border-color .15s, background .15s;
+    cursor: pointer;
+  }
+  .dropzone.dragover { border-color: var(--accent); background: var(--drag-bg); }
+  .dropzone .dz-cloud { width: 34px; height: 34px; margin: 0 auto 10px; color: var(--muted); }
+  .dropzone .dz-main { font-size: 13px; color: var(--fg); }
+  .dropzone .dz-main a { color: var(--accent); text-decoration: none; cursor: pointer; }
+  .dropzone .dz-main a:hover { text-decoration: underline; }
+  .dropzone .dz-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  /* 固定高度：图标增减时内容区不撑高页面，避免页面跳动；内部各自滚动 */
+  .up-body {
+    display: flex; gap: 24px; align-items: stretch; height: 320px; margin: 12px 0 0;
+  }
+  .file-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); align-content: start;
+    gap: 10px; flex: 1; min-width: 0; height: 100%; overflow-y: auto; padding: 2px;
+  }
+  .file-item {
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 8px 10px; text-align: center; cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .file-item:hover { border-color: var(--accent); }
+  .file-item.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .file-item img { width: 38px; height: 38px; object-fit: contain; }
+  .file-item .fname {
+    font-size: 11px; color: var(--fg); margin-top: 6px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .file-item .rm {
+    position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; padding: 0;
+    border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 13px; line-height: 18px;
+    border: 1px solid var(--line);
+  }
+  .file-item .rm:hover { color: var(--danger); border-color: var(--danger); }
+  /* 右侧编辑区：不加外框 */
+  .up-edit {
+    width: 360px; flex-shrink: 0; height: 100%; overflow-y: auto; padding: 2px 0;
+  }
+  .up-edit .ue-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .up-edit .ue-head img {
+    width: 36px; height: 36px; object-fit: contain; flex-shrink: 0;
+    background: var(--surface); border-radius: 8px; padding: 4px; border: 1px solid var(--line);
+  }
+  .up-edit .ue-meta { min-width: 0; }
+  .up-edit .ue-title {
+    font-size: 12px; font-weight: 600;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .up-edit .ue-sub {
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .up-edit .form-row { margin-bottom: 12px; }
+  .up-foot {
+    display: flex; align-items: center; gap: 14px; margin-top: 10px;
+    padding-top: 10px; border-top: 1px solid var(--line);
+  }
+  .up-foot .spacer { flex: 1; }
+  .up-foot .count { font-size: 12px; color: var(--muted); }
+  .up-foot .clear-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 0;
+    border: none; background: transparent; color: var(--muted); font-size: 12px;
+  }
+  .up-foot .clear-btn svg { width: 14px; height: 14px; }
+  .up-foot .clear-btn:hover { color: var(--danger); }
+  button.ok { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+  button.ok:hover { filter: brightness(.95); }
+
+  /* ---------- 响应式（放在末尾，确保覆盖上方基础样式） ---------- */
+  @media (max-width: 720px) {
+    .up-body { flex-wrap: wrap; height: auto; gap: 16px; }
+    .file-list { height: 220px; }
+    .up-edit { width: 100%; height: auto; overflow: visible; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar">
-    <div class="brand"><span class="logo">IS</span><div>Icon Swapper<small>图标库管理</small></div></div>
-    <nav class="nav" id="nav">
-      <button class="nav-item active" data-page="icons"><span class="ico">▦</span>图标库</button>
-      <button class="nav-item" data-page="upload"><span class="ico">↑</span>上传 SVG</button>
-      <button class="nav-item" data-page="component"><span class="ico">◇</span>登记组件</button>
-      <button class="nav-item" data-page="settings"><span class="ico">⚙</span>仓库设置</button>
-    </nav>
-    <div class="side-foot">
+  <header class="topbar">
+    <div class="brand"><span class="logo">LI</span>LibIcons<span class="badge">BETA</span></div>
+    <div class="top-actions">
       <div class="conn" id="connBadge"><span class="dot"></span><span id="connText">未连接</span></div>
-      <small id="connInfo">尚未读取图标库</small>
+      <button class="icon-btn" id="btnTheme" title="切换亮色/暗色主题">☾</button>
+      <button class="icon-btn" id="btnTopRefresh" title="刷新图标库">⟳</button>
+      <div class="auth-area">
+        <button class="auth-btn soft auth-guest" id="btnLogin" title="管理员登录">管理员登录</button>
+        <span class="auth-tag auth-only"><span class="dot"></span>管理员</span>
+        <button class="auth-btn auth-only" id="btnLogout" title="退出登录">退出</button>
+      </div>
     </div>
-  </aside>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-page="icons">图标库</button>
+      <button class="nav-item" data-page="upload">上传图标</button>
+      <button class="nav-item" data-page="component">登记组件</button>
+      <button class="nav-item" data-page="categories">分类管理</button>
+      <button class="nav-item" data-page="settings">仓库设置</button>
+    </nav>
+  </header>
 
   <div class="main">
-    <header class="topbar">
-      <h1 id="pageTitle">图标库</h1>
-      <button id="btnTopRefresh">刷新图标库</button>
-    </header>
-
     <div class="content">
+      <div class="page-head">
+        <div class="ph-left"><h1 id="pageTitle">图标库</h1><span class="ph-count" id="iconCount"></span><span class="ph-count" id="connInfo">尚未读取图标库</span></div>
+        <div class="ph-right">
+          <div class="up-group"><label for="nameSep">命名</label>
+            <select id="nameSep" title="上传时生成 ID 的分隔符">
+              <option value="-">连字符 -</option>
+              <option value="_">下划线 _</option>
+            </select>
+          </div>
+          <div class="size-ctrl"><span>尺寸</span>
+            <input id="iconSize" type="range" min="24" max="64" value="36" title="调整图标预览尺寸">
+            <b id="sizeVal">36</b>
+          </div>
+        </div>
+      </div>
       <!-- ============ 图标库（默认首页） ============ -->
       <section class="page active" id="page-icons">
-        <div class="toolbar">
-          <div class="toolrow">
-            <div class="search"><input id="searchIcon" placeholder="搜索名称 / ID / 关键词…"></div>
-            <select id="filterCat"><option value="all">全部分类</option></select>
+        <div class="library-layout">
+          <div class="library-main">
+            <div class="toolbar">
+              <div class="toolrow">
+                <div class="search"><input id="searchIcon" placeholder="搜索名称 / ID / 别名 / 关键词…"></div>
+                <div class="dl-bar" id="dlBar">
+                  <button class="dl-link" id="btnSelectAll">全选本页</button>
+                  <span class="dl-count" id="dlCount">已选 0 个</span>
+                  <button class="ok" id="btnDownload" disabled>下载选中</button>
+                </div>
+              </div>
+              <div class="cat-tags" id="catTags"></div>
+              <select id="filterCat" style="display:none"></select>
+            </div>
+              <div class="icon-grid" id="iconGrid"></div>
+            <div class="pager">
+              <div class="info" id="pageInfo"></div>
+              <div class="pages" id="pageBtns"></div>
+            </div>
           </div>
-          <div class="stats" id="stats"></div>
-        </div>
-        <div class="icon-grid" id="iconGrid">
-          <div class="empty">请先在「仓库设置」填写配置并读取图标库</div>
-        </div>
-        <div class="pager">
-          <div class="info" id="pageInfo"></div>
-          <div class="pages" id="pageBtns"></div>
         </div>
       </section>
 
-      <!-- ============ 上传 SVG ============ -->
+      <!-- ============ 上传图标 ============ -->
       <section class="page" id="page-upload">
-        <div class="card">
-          <h2>上传 SVG 图标</h2>
-          <div class="grid cols3">
-            <div class="form-row"><label>ID（英文/数字/连字符）</label><input id="svgId" placeholder="home"></div>
-            <div class="form-row"><label>名称</label><input id="svgName" placeholder="Home"></div>
-            <div class="form-row"><label>分类</label><input id="svgCat" placeholder="Navigation"></div>
+        <div class="upload-wrap">
+          <div class="card">
+            <div class="up-head">
+              <h2>上传图标</h2>
+              <div class="up-group">
+                <label for="svgGroup">分组</label><select id="svgGroup"></select>
+              </div>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <svg class="dz-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V8m0 0l-3 3m3-3l3 3"/><path d="M20 16.5A4.5 4.5 0 0 0 17.6 8a6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 17.4"/>
+              </svg>
+              <div class="dz-main">将文件拖到此处，或 <a id="lnkPick">点击上传</a></div>
+              <div class="dz-sub">上传文件支持 SVG，尺寸限制为 1:1</div>
+            </div>
+            <div class="up-body">
+              <div class="file-list" id="fileList"></div>
+              <aside class="up-edit" id="upEdit" style="display:none">
+                <div class="ue-head">
+                  <img id="upEditImg" alt="">
+                  <div class="ue-meta">
+                    <div class="ue-title" id="upEditId">—</div>
+                    <div class="ue-sub" id="upEditPath"></div>
+                  </div>
+                </div>
+                <div class="form-row"><label for="upName">图标命名</label><input id="upName" placeholder="图标显示名称"></div>
+                <div class="form-row"><label for="upKw">搜索关键词（逗号分隔）</label><input id="upKw" placeholder="home, 首页, house"></div>
+              </aside>
+            </div>
+            <div class="up-foot">
+              <button class="clear-btn" id="btnClear" title="清空已选择的图标">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>
+                </svg>清空图标</button>
+              <span class="spacer"></span>
+              <span class="count" id="upCount">已选择 0 个图标</span>
+              <button class="ok" id="btnUpload">上传</button>
+            </div>
+            <div class="msg" id="uploadMsg"></div>
+            <input id="svgFile" type="file" accept=".svg,image/svg+xml" multiple style="display:none">
           </div>
-          <div class="form-row"><label>关键词（逗号分隔，便于插件内搜索）</label><input id="svgKw" placeholder="home, house, 首页"></div>
-          <div class="form-row"><label>SVG 文件</label><input id="svgFile" type="file" accept=".svg,image/svg+xml"></div>
-          <div class="actions"><button class="primary" id="btnUpload">上传并更新清单</button></div>
-          <div class="msg" id="uploadMsg"></div>
         </div>
       </section>
 
@@ -210,6 +515,22 @@
           <div class="actions"><button class="primary" id="btnCmp">登记组件</button></div>
           <div class="msg" id="cmpMsg"></div>
           <p class="note">Component Key 获取：Figma 中选中组件 → 右键「Copy link」→ 链接中的 node-id / 组件 Key。</p>
+        </div>
+      </section>
+
+      <!-- ============ 分类管理 ============ -->
+      <section class="page" id="page-categories">
+        <div class="upload-wrap">
+          <div class="card">
+            <h2>分类管理</h2>
+            <div class="cat-add">
+              <input id="catNew" placeholder="输入新分类名称，如 Navigation">
+              <button class="primary" id="catAdd">新增分类</button>
+            </div>
+            <div id="catList"></div>
+            <div class="msg" id="catMsg"></div>
+            <p class="note">重命名分类只修改分类清单，图标按 ID 引用、无需重新绑定；删除分类后其图标变为未分类，图标文件本身不受影响。分类清单保存在仓库 categories.json，对所有插件用户可见。</p>
+          </div>
         </div>
       </section>
 
@@ -235,6 +556,22 @@
   </div>
 </div>
 
+<!-- 管理员登录弹窗（普通用户看不到管理入口，可点顶栏「管理员登录」） -->
+<div class="modal-mask" id="loginMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h3 id="loginTitle">管理员登录</h3>
+    <p class="sub">仅管理员可上传图标与管理仓库数据</p>
+    <div class="form-row"><label for="loginUser">账号</label><input id="loginUser" autocomplete="username" placeholder="管理员账号"></div>
+    <div class="form-row"><label for="loginPass">密码</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="请输入管理员密码"></div>
+    <label class="remember"><input type="checkbox" id="loginRemember"> 记住登录（7 天）</label>
+    <div class="modal-actions">
+      <button id="btnLoginCancel">取消</button>
+      <button class="primary" id="btnLoginSubmit">登录</button>
+    </div>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   var LS = 'icon-swapper-admin';
@@ -244,9 +581,118 @@
   );
   var cfg = { owner: '', repo: '', branch: 'main', token: '' };
   var catalog = null;
-  var view = { query: '', category: 'all', page: 0 };
+  var catDefs = [];   // 分类定义 [{id, name}]，来自 categories.json
+  var view = { query: '', category: 'all', page: 0, checked: {} };   // checked: { iconId: true }
+  try { view.favs = JSON.parse(localStorage.getItem('icon-swapper-favs') || '[]') || []; } catch (_) {}
+  var pickedFiles = [];
+  var pickedSel = -1;
+  var nameSep = '-';
+  try { nameSep = localStorage.getItem('icon-swapper-sep') || '-'; } catch (_) {}
 
   function el(id) { return document.getElementById(id); }
+  function slugify(base, sep) {
+    return base.toLowerCase().replace(/[^a-z0-9]+/g, sep).replace(new RegExp('^' + sep + '+|' + sep + '+$', 'g'), '') || ('icon' + sep + Date.now());
+  }
+  function addFiles(files) {
+    var added = 0, skipped = 0, dup = 0;
+    Array.prototype.forEach.call(files, function (file) {
+      if (!/\.svg$/i.test(file.name) && file.type !== 'image/svg+xml') { skipped++; return; }
+      var base = file.name.replace(/\.svg$/i, '');
+      var autoId = slugify(base, nameSep);
+      var exists = pickedFiles.some(function (p) { return p.id === autoId; });
+      if (exists) { dup++; return; }
+      pickedFiles.push({ file: file, id: autoId, name: base, keywords: [],
+        url: URL.createObjectURL(file) });
+      added++;
+    });
+    renderFiles();
+    if (skipped || dup) {
+      var parts = [];
+      if (skipped) parts.push('已跳过 ' + skipped + ' 个非 SVG 文件');
+      if (dup) parts.push('已忽略 ' + dup + ' 个重复图标');
+      msg('uploadMsg', parts.join('，'), false);
+    } else if (added) { el('uploadMsg').textContent = ''; el('uploadMsg').className = 'msg'; }
+  }
+  function renderFiles() {
+    // 有文件时常驻一个选中项，右侧编辑区随之显示
+    if (!pickedFiles.length) pickedSel = -1;
+    else if (pickedSel < 0 || pickedSel >= pickedFiles.length) pickedSel = 0;
+    var html = pickedFiles.map(function (p, i) {
+      var on = i === pickedSel ? ' selected' : '';
+      return '<div class="file-item' + on + '" data-i="' + i + '">' +
+        '<button class="rm" data-i="' + i + '" title="移除">×</button>' +
+        '<img src="' + p.url + '" alt="' + esc(p.name) + '">' +
+        '<div class="fname" title="' + esc(p.name) + '">' + esc(p.name) + '</div>' +
+        '</div>';
+    }).join('');
+    el('fileList').innerHTML = html;
+    el('upCount').textContent = '已选择 ' + pickedFiles.length + ' 个图标';
+    Array.prototype.forEach.call(el('fileList').querySelectorAll('.file-item'), function (item) {
+      item.onclick = function (e) {
+        if (e.target.closest('.rm')) return;
+        pickedSel = parseInt(item.getAttribute('data-i'), 10);
+        renderFiles();
+      };
+    });
+    Array.prototype.forEach.call(el('fileList').querySelectorAll('.rm'), function (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        var i = parseInt(btn.getAttribute('data-i'), 10);
+        URL.revokeObjectURL(pickedFiles[i].url);
+        pickedFiles.splice(i, 1);
+        if (pickedSel >= pickedFiles.length) pickedSel = pickedFiles.length - 1;
+        renderFiles();
+      };
+    });
+    renderUpEdit();
+  }
+  function renderUpEdit() {
+    var box = el('upEdit'), p = pickedFiles[pickedSel];
+    if (!p) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    el('upEditImg').src = p.url;
+    el('upEditImg').alt = p.name;
+    el('upEditId').textContent = p.id;
+    el('upEditPath').textContent = 'icons/' + p.id + '.svg';
+    el('upName').value = p.name;
+    el('upKw').value = (p.keywords || []).join(', ');
+  }
+  el('upName').oninput = function () {
+    var p = pickedFiles[pickedSel]; if (!p) return;
+    p.name = this.value;
+    var lbl = el('fileList').querySelector('.file-item[data-i="' + pickedSel + '"] .fname');
+    if (lbl) { lbl.textContent = this.value; lbl.title = this.value; }
+  };
+  el('upKw').oninput = function () {
+    var p = pickedFiles[pickedSel]; if (!p) return;
+    p.keywords = this.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+  };
+  function clearFiles() {
+    pickedFiles.forEach(function (p) { URL.revokeObjectURL(p.url); });
+    pickedFiles = [];
+    renderFiles();
+  }
+  function bindDropzone() {
+    var dz = el('dropzone');
+    dz.onclick = function () { el('svgFile').click(); };
+    el('svgFile').onchange = function () {
+      addFiles(el('svgFile').files);
+      el('svgFile').value = '';
+    };
+    el('btnClear').onclick = function () { clearFiles(); };
+    ['dragenter', 'dragover'].forEach(function (evt) {
+      dz.addEventListener(evt, function (e) { e.preventDefault(); dz.classList.add('dragover'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (evt) {
+      dz.addEventListener(evt, function (e) { e.preventDefault(); dz.classList.remove('dragover'); });
+    });
+    dz.addEventListener('drop', function (e) {
+      e.preventDefault(); dz.classList.remove('dragover');
+      addFiles(e.dataTransfer.files);
+    });
+    document.addEventListener('dragover', function (e) { e.preventDefault(); });
+    document.addEventListener('drop', function (e) { e.preventDefault(); });
+  }
   function msg(id, text, ok) {
     var m = el(id); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err');
   }
@@ -261,13 +707,102 @@
   }
 
   /* ---------- 导航 ---------- */
-  var TITLES = { icons: '图标库', upload: '上传 SVG', component: '登记组件', settings: '仓库设置' };
+  var TITLES = { icons: '图标库', upload: '上传图标', component: '登记组件', categories: '分类管理', settings: '仓库设置' };
+
+  /* ---------- 管理员登录（静态页前端门禁） ----------
+     口令以 SHA-256 哈希内置，不存明文；写操作统一在 putFile() 校验管理员态，
+     绕过界面直接调用也无法写仓库。部署前请按 README 修改 AUTH.user / AUTH.passHash。 */
+  var AUTH = {
+    user: 'admin',
+    // sha256('admin:libicons2026') —— 默认密码 libicons2026，部署前务必更换
+    passHash: '325ba2602f73670bfd459c95e6e60da7f7e72255e8ede037760855f5006dd4f5',
+    sessionKey: 'icon-swapper-auth',
+    persistKey: 'icon-swapper-auth-persist',
+    persistDays: 7
+  };
+  function isAdmin() {
+    try {
+      if (sessionStorage.getItem(AUTH.sessionKey) === '1') return true;
+      var raw = localStorage.getItem(AUTH.persistKey);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.v === '1' && o.exp > Date.now()) return true;
+        localStorage.removeItem(AUTH.persistKey);
+      }
+    } catch (_) {}
+    return false;
+  }
+  function applyAuth() { document.body.classList.toggle('is-admin', isAdmin()); }
+  function setAuth(remember) {
+    try {
+      sessionStorage.setItem(AUTH.sessionKey, '1');
+      if (remember) localStorage.setItem(AUTH.persistKey, JSON.stringify({ v: '1', exp: Date.now() + AUTH.persistDays * 86400000 }));
+      else localStorage.removeItem(AUTH.persistKey);
+    } catch (_) {}
+    applyAuth();
+  }
+  function clearAuth() {
+    try { sessionStorage.removeItem(AUTH.sessionKey); localStorage.removeItem(AUTH.persistKey); } catch (_) {}
+    applyAuth();
+    goto('icons');
+  }
+  async function sha256hex(text) {
+    var d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function openLogin() {
+    el('loginMask').style.display = 'flex';
+    msg('loginMsg', '', true);
+    el('loginPass').value = '';
+    if (!el('loginUser').value) el('loginUser').value = AUTH.user;
+    setTimeout(function () { el('loginPass').focus(); }, 30);
+  }
+  function closeLogin() { el('loginMask').style.display = 'none'; }
+  async function submitLogin() {
+    var u = el('loginUser').value.trim(), p = el('loginPass').value;
+    if (!u || !p) { msg('loginMsg', '请输入账号和密码', false); return; }
+    var btn = el('btnLoginSubmit');
+    btn.disabled = true; btn.textContent = '验证中…';
+    try {
+      var h = await sha256hex(u + ':' + p);
+      if (u !== AUTH.user || h !== AUTH.passHash) { msg('loginMsg', '账号或密码错误', false); return; }
+      closeLogin();
+      setAuth(el('loginRemember').checked);
+    } catch (e) {
+      msg('loginMsg', '验证失败：' + e.message, false);
+    } finally {
+      btn.disabled = false; btn.textContent = '登录';
+    }
+  }
+  el('btnLogin').onclick = openLogin;
+  el('btnLogout').onclick = clearAuth;
+  el('btnLoginCancel').onclick = closeLogin;
+  el('btnLoginSubmit').onclick = submitLogin;
+  el('loginMask').onclick = function (e) { if (e.target === el('loginMask')) closeLogin(); };
+  el('loginUser').onkeydown = function (e) { if (e.key === 'Enter') el('loginPass').focus(); };
+  el('loginPass').onkeydown = function (e) { if (e.key === 'Enter') submitLogin(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && el('loginMask').style.display === 'flex') closeLogin();
+  });
+
   function goto(page) {
+    if (page !== 'icons' && !isAdmin()) page = 'icons';
     var items = document.querySelectorAll('.nav-item');
     for (var i = 0; i < items.length; i++) items[i].classList.toggle('active', items[i].getAttribute('data-page') === page);
     var pages = document.querySelectorAll('.page');
     for (var j = 0; j < pages.length; j++) pages[j].classList.toggle('active', pages[j].id === 'page-' + page);
     el('pageTitle').textContent = TITLES[page] || '';
+    // 命名 / 尺寸 / 连接状态 / 数量小字只在图标库页显示（用 display 隐藏，避免占位撑高标题行）
+    var onlyIcons = page === 'icons';
+    // 图标库满宽；其他页面内容区限宽 1200px 居中
+    var contentEl = document.querySelector('.content');
+    if (contentEl) contentEl.classList.toggle('narrow', !onlyIcons);
+    var phRight = document.querySelector('.ph-right');
+    if (phRight) phRight.style.display = onlyIcons ? '' : 'none';
+    var count = el('iconCount');
+    if (count) count.style.display = onlyIcons ? '' : 'none';
+    var connInfo = el('connInfo');
+    if (connInfo) connInfo.style.display = onlyIcons ? '' : 'none';
   }
   el('nav').onclick = function (e) {
     var b = e.target.closest('.nav-item');
@@ -300,6 +835,7 @@
     return { sha: data.sha, text: data.content ? decodeURIComponent(escape(atob(data.content.replace(/\s/g, '')))) : '' };
   }
   async function putFile(path, content, sha, message) {
+    if (!isAdmin()) throw new Error('仅管理员可修改仓库，请先登录');
     var body = { message: message, content: btoa(unescape(encodeURIComponent(content))), branch: cfg.branch };
     if (sha) body.sha = sha;
     var res = await fetch(apiBase() + '/' + path.split('/').map(encodeURIComponent).join('/'), {
@@ -311,11 +847,64 @@
   function defaultCatalog() {
     return { version: 1, name: 'My Icon Library', updatedAt: new Date().toISOString().slice(0, 10), icons: [] };
   }
+  // 生成稳定分类 id（英文 slug，中文回退为 c_序号）
+  function slugCat(name, index) {
+    var s = String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return s || ('cat-' + (index + 1));
+  }
+  // id -> 名称
+  function catName(id) {
+    for (var i = 0; i < catDefs.length; i++) if (catDefs[i].id === id) return catDefs[i].name;
+    return '';
+  }
+  // 名称 -> id
+  function catIdByName(name) {
+    for (var i = 0; i < catDefs.length; i++) if (catDefs[i].name === name) return catDefs[i].id;
+    return '';
+  }
+  function allCatDefs() { return catDefs.slice(); }
+  function allCategories() { return catDefs.map(function (c) { return c.name; }); }
+  // 兼容读取：图标可能存 catId（新）或 category 名称（旧），统一返回 id
+  function iconCatId(ic) {
+    if (!ic) return '';
+    if (ic.catId) return ic.catId;
+    if (ic.category) return catIdByName(ic.category);
+    return '';
+  }
   async function loadCatalog() {
     var f = await getFile('manifest.json');
     catalog = f ? JSON.parse(f.text) : defaultCatalog();
     if (!Array.isArray(catalog.icons)) catalog.icons = [];
+
+    // 读取独立分类文件（可能不存在）
+    var cf = await getFile('categories.json');
+    if (cf && cf.text) {
+      var parsed = JSON.parse(cf.text);
+      catDefs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.categories) ? parsed.categories : []);
+    } else {
+      catDefs = [];
+    }
+    // 兼容旧数据：manifest.categories（字符串数组）或图标上的 category 名称 -> 迁移为 catId
+    var legacy = Array.isArray(catalog.categories) ? catalog.categories.slice() : [];
+    catalog.icons.forEach(function (i) { if (i.category && legacy.indexOf(i.category) < 0) legacy.push(i.category); });
+    var migrated = false;
+    legacy.forEach(function (name, idx) {
+      if (!name) return;
+      var id = slugCat(name, idx);
+      while (catDefs.some(function (c) { return c.id === id; })) id = id + '-' + (idx + 1);
+      if (!catDefs.some(function (c) { return c.id === id; })) { catDefs.push({ id: id, name: name }); migrated = true; }
+      catalog.icons.forEach(function (i) {
+        if (i.category === name) { i.catId = id; delete i.category; migrated = true; }
+      });
+    });
+    delete catalog.categories;
+    // 迁移写回只由管理员执行；普通用户在内存中兼容旧字段即可正常浏览
+    if (migrated && isAdmin()) {
+      await saveCatalog('migrate categories to id refs');   // 一次性写回 manifest（去 category 字段）
+      await saveCatDefs('migrate categories');              // 写入 categories.json
+    }
     view.page = 0;
+    view.checked = {};
     updateConnection(true);
     renderAll();
     return f;
@@ -326,49 +915,78 @@
     catalog.updatedAt = new Date().toISOString().slice(0, 10);
     await putFile('manifest.json', JSON.stringify(catalog, null, 2), prev ? prev.sha : undefined, message);
   }
+  async function saveCatDefs(message) {
+    var prev = await getFile('categories.json');
+    var payload = JSON.stringify({ version: 1, categories: catDefs }, null, 2);
+    await putFile('categories.json', payload, prev ? prev.sha : undefined, message || 'update categories');
+  }
   function updateConnection(ok) {
     var b = el('connBadge'); b.className = 'conn ' + (ok ? 'on' : 'off');
     el('connText').textContent = ok ? '已连接' : '未连接';
     el('connInfo').textContent = ok
-      ? (cfg.owner + '/' + cfg.repo + '@' + cfg.branch + ' · ' + catalog.icons.length + ' 个图标 · 更新于 ' + (catalog.updatedAt || '-'))
+      ? (cfg.owner + '/' + cfg.repo + '@' + cfg.branch + ' · 更新于 ' + (catalog.updatedAt || '-'))
       : '尚未读取图标库';
   }
 
-  /* ---------- 统计条 ---------- */
+  /* ---------- 标题右侧数量小字 ---------- */
   function renderStats() {
-    var icons = catalog ? catalog.icons : [];
-    var svg = icons.filter(function (i) { return i.type !== 'component'; }).length;
-    var comp = icons.length - svg;
-    var cats = {}; icons.forEach(function (i) { if (i.category) cats[i.category] = 1; });
-    el('stats').innerHTML =
-      '<div class="item"><b>' + icons.length + '</b>个图标</div>' +
-      '<div class="item"><b>' + svg + '</b>SVG</div>' +
-      '<div class="item"><b>' + comp + '</b>组件</div>' +
-      '<div class="item"><b>' + Object.keys(cats).length + '</b>分类</div>' +
-      (catalog && catalog.name ? '<div class="item">' + esc(catalog.name) + '</div>' : '') +
-      (catalog && catalog.updatedAt ? '<div class="item">更新于 ' + esc(catalog.updatedAt) + '</div>' : '');
+    var n = catalog ? catalog.icons.length : 0;
+    el('iconCount').textContent = catalog ? (n + ' 个图标') : '';
   }
 
-  /* ---------- 分类下拉 ---------- */
+  /* ---------- 分类下拉 / 标签 / 分组（按 id 引用） ---------- */
   function renderCategories() {
+    var defs = allCatDefs();
+    var idSet = {}; defs.forEach(function (d) { idSet[d.id] = 1; });
+
+    // 视图当前分类用 id；兼容旧名称
+    if (view.category !== 'all' && !idSet[view.category]) {
+      var byName = catIdByName(view.category);
+      view.category = byName || 'all';
+    }
     var sel = el('filterCat');
-    var cats = {};
-    if (catalog) catalog.icons.forEach(function (i) { if (i.category) cats[i.category] = 1; });
-    var current = view.category;
-    sel.innerHTML = '<option value="all">全部分类</option>' + Object.keys(cats).sort().map(function (c) {
-      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    sel.innerHTML = '<option value="all">全部分类</option>' + defs.map(function (d) {
+      return '<option value="' + esc(d.id) + '">' + esc(d.name) + '</option>';
     }).join('');
-    sel.value = (cats[current] || current === 'all') ? current : 'all';
-    view.category = sel.value;
+    sel.value = view.category;
+
+    // 上传分组下拉（存 id）
+    var opts = defs.map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(d.name) + '</option>'; }).join('');
+    var grp = el('svgGroup');
+    var prevGroup = grp ? grp.value : '';
+    if (grp) {
+      grp.innerHTML = '<option value="">未分类</option>' + opts;
+      grp.value = (prevGroup === '' || idSet[prevGroup]) ? prevGroup : '';
+    }
+
+    // 分类 tag（值=id，显示=name，数量按 id 统计）
+    var counts = {};
+    if (catalog) catalog.icons.forEach(function (i) { var id = iconCatId(i); if (id) counts[id] = (counts[id] || 0) + 1; });
+    var tags = el('catTags');
+    var allOn = view.category === 'all' ? ' on' : '';
+    var tagHtml = '<button class="ct-item' + allOn + '" data-cat="all">全部<span class="n">' + (catalog ? catalog.icons.length : 0) + '</span></button>';
+    tagHtml += defs.map(function (d) {
+      return '<button class="ct-item' + (view.category === d.id ? ' on' : '') + '" data-cat="' + esc(d.id) + '">' +
+        esc(d.name) + '<span class="n">' + (counts[d.id] || 0) + '</span></button>';
+    }).join('');
+    tags.innerHTML = tagHtml;
+    Array.prototype.forEach.call(tags.querySelectorAll('.ct-item[data-cat]'), function (btn) {
+      btn.onclick = function () {
+        view.category = btn.getAttribute('data-cat');
+        view.page = 0;
+        renderCategories();
+        renderGrid();
+      };
+    });
   }
 
   /* ---------- 宫格渲染（分页 / 搜索 / 分类） ---------- */
   function filteredIcons() {
     if (!catalog) return [];
     return catalog.icons.filter(function (ic) {
-      if (view.category !== 'all' && ic.category !== view.category) return false;
+      if (view.category !== 'all' && iconCatId(ic) !== view.category) return false;
       if (view.query) {
-        var hay = [ic.name, ic.id, (ic.keywords || []).join(' ')].join(' ').toLowerCase();
+        var hay = [ic.name, ic.id, ic.alias, (ic.keywords || []).join(' ')].join(' ').toLowerCase();
         if (hay.indexOf(view.query) < 0) return false;
       }
       return true;
@@ -382,6 +1000,8 @@
   }
   function renderGrid() {
     var grid = el('iconGrid');
+    grid.className = 'icon-grid';
+    var size = parseInt(el('iconSize').value, 10) || 36;
     var list = filteredIcons();
     var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     if (view.page >= totalPages) view.page = totalPages - 1;
@@ -392,29 +1012,22 @@
       grid.innerHTML = '<div class="empty">' + (catalog ? '没有匹配的图标' : '请先读取图标库') + '</div>';
     } else {
       grid.innerHTML = pageItems.map(function (ic) {
-        var idx = catalog.icons.indexOf(ic);
-        var typeTag = ic.type === 'component'
-          ? '<span class="tag comp">组件</span>' : '<span class="tag">SVG</span>';
-        var catTag = ic.category ? '<span class="tag cat">' + esc(ic.category) + '</span>' : '';
-        return '<div class="tile">' +
-          '<button class="del" data-i="' + idx + '">删除</button>' +
-          '<div class="preview"><img src="' + esc(previewOf(ic)) + '" alt="' + esc(ic.name) + '" loading="lazy"></div>' +
+        var id = ic.id;
+        var checked = view.checked[id] ? ' checked' : '';
+        return '<div class="tile' + (view.checked[id] ? ' picked' : '') + '" data-id="' + esc(id) + '">' +
+          '<input type="checkbox" class="pick" data-id="' + esc(id) + '"' + checked + ' title="选择下载">' +
+          '<div class="preview"><img src="' + esc(previewOf(ic)) + '" alt="' + esc(ic.name) + '" loading="lazy" style="width:' + size + 'px;height:' + size + 'px"></div>' +
           '<div class="name" title="' + esc(ic.name) + '">' + esc(ic.name) + '</div>' +
-          '<div class="id" title="' + esc(ic.id) + '">' + esc(ic.id) + '</div>' +
-          '<div class="meta">' + typeTag + catTag + '</div>' +
         '</div>';
       }).join('');
-      var dels = grid.querySelectorAll('button[data-i]');
-      for (var b = 0; b < dels.length; b++) {
-        dels[b].onclick = (function (idx) {
-          return async function () {
-            if (!confirm('确认从清单移除「' + catalog.icons[idx].name + '」？SVG 文件本身不会被删除。')) return;
-            catalog.icons.splice(idx, 1);
-            try { await saveCatalog('remove icon'); renderAll(); msg('cfgMsg', '已从清单移除', true); }
-            catch (e) { msg('cfgMsg', e.message, false); }
-          };
-        })(parseInt(dels[b].getAttribute('data-i'), 10));
-      }
+      Array.prototype.forEach.call(grid.querySelectorAll('input.pick[data-id]'), function (cb) {
+        cb.onchange = function () {
+          var id = cb.getAttribute('data-id');
+          if (cb.checked) view.checked[id] = true; else delete view.checked[id];
+          cb.parentNode.classList.toggle('picked', cb.checked);
+          updateDownloadBar();
+        };
+      });
     }
     el('pageInfo').textContent = list.length
       ? '显示 ' + (start + 1) + '-' + Math.min(start + PAGE_SIZE, list.length) + ' / 共 ' + list.length + ' 个'
@@ -443,12 +1056,189 @@
       pb[k].onclick = function () { view.page = parseInt(this.getAttribute('data-p'), 10); renderGrid(); };
     }
   }
-  function renderAll() { renderStats(); renderCategories(); renderGrid(); }
+  /* ---------- 批量下载 ---------- */
+  function updateDownloadBar() {
+    var n = Object.keys(view.checked).filter(function (id) { return view.checked[id]; }).length;
+    el('dlCount').textContent = '已选 ' + n + ' 个';
+    el('btnDownload').disabled = n === 0;
+    var all = true, any = false;
+    Array.prototype.forEach.call(el('iconGrid').querySelectorAll('input.pick[data-id]'), function (cb) {
+      any = true; if (!cb.checked) all = false;
+    });
+    el('btnSelectAll').textContent = (all && any) ? '取消全选' : '全选本页';
+  }
+  // CRC32（ZIP store 模式需要）
+  var CRC_TABLE = (function () {
+    var t = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function strBytes(str) {
+    var utf8 = unescape(encodeURIComponent(str)), out = new Uint8Array(utf8.length);
+    for (var i = 0; i < utf8.length; i++) out[i] = utf8.charCodeAt(i);
+    return out;
+  }
+  // files: [{name, data:Uint8Array}] -> Uint8Array(zip)
+  function makeZip(files) {
+    var chunks = [], central = [], offset = 0;
+    function u16(v) { return [v & 255, (v >> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255]; }
+    files.forEach(function (f) {
+      var name = strBytes(f.name), data = f.data, crc = crc32(data);
+      var local = [].concat(
+        u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(0),
+        u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0),
+        Array.prototype.slice.call(name)
+      );
+      local.push.apply(local, data);
+      chunks.push(new Uint8Array(local));
+      central.push([].concat(
+        u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(0),
+        u32(crc), u32(data.length), u32(data.length), u16(name.length),
+        u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset),
+        Array.prototype.slice.call(name)
+      ));
+      offset += local.length;
+    });
+    var cd = new Uint8Array([].concat.apply([], central));
+    var cdSize = cd.length, cdOffset = offset;
+    var end = new Uint8Array([].concat(
+      u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+      u32(cdSize), u32(cdOffset), u16(0)
+    ));
+    var total = offset + cdSize + end.length, out = new Uint8Array(total), pos = 0;
+    chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    out.set(cd, pos); pos += cd.length;
+    out.set(end, pos);
+    return out;
+  }
+  el('btnSelectAll').onclick = function () {
+    var boxes = el('iconGrid').querySelectorAll('input.pick[data-id]');
+    var all = true;
+    Array.prototype.forEach.call(boxes, function (cb) { if (!cb.checked) all = false; });
+    Array.prototype.forEach.call(boxes, function (cb) {
+      cb.checked = !all;
+      var id = cb.getAttribute('data-id');
+      if (cb.checked) view.checked[id] = true; else delete view.checked[id];
+      cb.parentNode.classList.toggle('picked', cb.checked);
+    });
+    updateDownloadBar();
+  };
+  el('btnDownload').onclick = async function () {
+    var ids = Object.keys(view.checked).filter(function (id) { return view.checked[id]; });
+    if (!ids.length) return;
+    var base = cdnBase();
+    var btn = el('btnDownload'); btn.disabled = true;
+    try {
+      var files = [], failed = [];
+      for (var i = 0; i < ids.length; i++) {
+        var id = ids[i], ic = null;
+        for (var j = 0; j < catalog.icons.length; j++) if (catalog.icons[j].id === id) ic = catalog.icons[j];
+        if (!ic || ic.type === 'component' || !ic.path) { failed.push(id); continue; }
+        try {
+          var url = (base ? base + '/' + ic.path : ic.path) + '?t=' + Date.now();
+          var res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var text = await res.text();
+          files.push({ name: id + '.svg', data: strBytes(text) });
+        } catch (e) { failed.push(id); }
+      }
+      if (!files.length) { el('dlCount').textContent = '下载失败：没有可下载的 SVG 文件'; return; }
+      var zip = makeZip(files);
+      var blob = new Blob([zip], { type: 'application/zip' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'LibIcons_' + files.length + '_icons.zip';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      el('dlCount').textContent = '已下载 ' + files.length + ' 个' + (failed.length ? '，失败 ' + failed.length + ' 个' : '');
+    } catch (e) { el('dlCount').textContent = '下载失败：' + e.message; }
+    finally { btn.disabled = false; }
+  };
+
+  /* ---------- 分类管理 ---------- */
+  function renderCatList() {
+    var defs = allCatDefs();
+    var counts = {};
+    catalog && catalog.icons.forEach(function (i) { var id = iconCatId(i); if (id) counts[id] = (counts[id] || 0) + 1; });
+    el('catList').innerHTML = defs.length ? defs.map(function (d) {
+      return '<div class="cat-row" data-id="' + esc(d.id) + '">' +
+        '<span class="cname">' + esc(d.name) + '</span>' +
+        '<span class="cnum">' + (counts[d.id] || 0) + ' 个图标</span>' +
+        '<button data-act="rename">重命名</button>' +
+        '<button class="danger" data-act="del">删除</button>' +
+      '</div>';
+    }).join('') : '<div class="empty">还没有分类，添加一个吧</div>';
+    Array.prototype.forEach.call(el('catList').querySelectorAll('.cat-row'), function (row) {
+      var id = row.getAttribute('data-id');
+      var old = catName(id);
+      row.querySelector('[data-act="rename"]').onclick = function () {
+        var span = row.querySelector('.cname');
+        span.innerHTML = '<input value="' + esc(old) + '">';
+        var inp = span.querySelector('input'); inp.focus(); inp.select();
+        function commit() {
+          var nw = inp.value.trim();
+          if (!nw || nw === old) { renderCatList(); return; }
+          if (allCategories().indexOf(nw) >= 0) { msg('catMsg', '分类「' + nw + '」已存在', false); renderCatList(); return; }
+          // 只改名称，id 不变 -> 图标零改动
+          for (var i = 0; i < catDefs.length; i++) if (catDefs[i].id === id) catDefs[i].name = nw;
+          saveCatDefs('rename category').then(function () { renderAll(); renderCatList(); msg('catMsg', '已重命名为「' + nw + '」（图标无需改动）', true); })
+            .catch(function (e) { msg('catMsg', e.message, false); });
+        }
+        inp.onblur = commit;
+        inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } if (e.key === 'Escape') renderCatList(); };
+      };
+      row.querySelector('[data-act="del"]').onclick = async function () {
+        if (!confirm('删除分类「' + old + '」？图标会变为未分类，图标文件与清单均不改动。')) return;
+        catDefs = catDefs.filter(function (d) { return d.id !== id; });
+        if (view.category === id) view.category = 'all';
+        try { await saveCatDefs('delete category'); renderAll(); renderCatList(); msg('catMsg', '已删除分类「' + old + '」', true); }
+        catch (e) { msg('catMsg', e.message, false); }
+      };
+    });
+  }
+  el('catAdd').onclick = async function () {
+    if (!catalog) { msg('catMsg', '请先读取图标库', false); return; }
+    var c = el('catNew').value.trim();
+    if (!c) { msg('catMsg', '请输入分类名称', false); return; }
+    if (allCategories().indexOf(c) >= 0) { msg('catMsg', '分类已存在', false); return; }
+    var id = slugCat(c, catDefs.length);
+    while (catDefs.some(function (d) { return d.id === id; })) id += '-2';
+    catDefs.push({ id: id, name: c });
+    try { await saveCatDefs('add category'); el('catNew').value = ''; renderAll(); renderCatList(); msg('catMsg', '已新增分类「' + c + '」', true); }
+    catch (e) { msg('catMsg', e.message, false); }
+  };
+
+  function renderAll() { renderStats(); renderCategories(); renderGrid(); renderCatList(); updateDownloadBar(); }
 
   /* ---------- 事件 ---------- */
+  el('nameSep').value = nameSep;
+  el('nameSep').onchange = function () {
+    nameSep = el('nameSep').value;
+    try { localStorage.setItem('icon-swapper-sep', nameSep); } catch (_) {}
+    msg('uploadMsg', '后续上传的图标 ID 将使用「' + nameSep + '」分隔', true);
+  };
   el('searchIcon').oninput = function (e) { view.query = e.target.value.trim().toLowerCase(); view.page = 0; renderGrid(); };
-  el('filterCat').onchange = function (e) { view.category = e.target.value; view.page = 0; renderGrid(); };
-  el('btnSaveCfg').onclick = function () { readCfg(); msg('cfgMsg', '配置已保存到本浏览器', true); };
+  el('filterCat').onchange = function (e) { view.category = e.target.value; view.page = 0; renderCategories(); renderGrid(); };
+  el('iconSize').oninput = function (e) {
+    el('sizeVal').textContent = e.target.value;
+    Array.prototype.forEach.call(el('iconGrid').querySelectorAll('.preview img'), function (img) {
+      img.style.width = img.style.height = e.target.value + 'px';
+    });
+  };
+  el('btnSaveCfg').onclick = function () {
+    if (!isAdmin()) { msg('cfgMsg', '仅管理员可修改配置', false); return; }
+    readCfg(); msg('cfgMsg', '配置已保存到本浏览器', true);
+  };
   el('btnLoad').onclick = async function () {
     readCfg();
     if (!cfg.owner || !cfg.repo || !cfg.token) { msg('cfgMsg', '请填写 owner、repo 和 Token', false); return; }
@@ -463,23 +1253,38 @@
   };
 
   el('btnUpload').onclick = async function () {
-    if (!catalog) { msg('uploadMsg', '请先读取图标库', false); return; }
-    var id = el('svgId').value.trim(), name = el('svgName').value.trim(), file = el('svgFile').files[0];
-    if (!id || !name || !file) { msg('uploadMsg', '请填写 ID、名称并选择 SVG 文件', false); return; }
-    if (!/^[a-zA-Z0-9_-]+$/.test(id)) { msg('uploadMsg', 'ID 只能包含英文字母、数字、下划线和连字符', false); return; }
+    if (!catalog) {
+      try { await loadCatalog(); msg('uploadMsg', '已自动读取图标库', true); }
+      catch (e) { msg('uploadMsg', '读取图标库失败：' + e.message, false); return; }
+    }
+    if (!pickedFiles.length) { msg('uploadMsg', '请先选择 SVG 文件', false); return; }
+    var group = el('svgGroup').value.trim();
+    var ok = 0, failed = [];
+    el('btnUpload').disabled = true;
     try {
-      var svgText = await file.text(), path = 'icons/' + id + '.svg';
-      var prev = await getFile(path);
-      msg('uploadMsg', '正在上传 SVG…', true);
-      await putFile(path, svgText, prev ? prev.sha : undefined, 'upload icon ' + id);
-      var entry = { id: id, name: name, category: el('svgCat').value.trim(), type: 'svg', path: path,
-        keywords: el('svgKw').value.split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean) };
-      var idx = -1;
-      catalog.icons.forEach(function (x, i) { if (x.id === id) idx = i; });
-      if (idx >= 0) catalog.icons[idx] = entry; else catalog.icons.push(entry);
-      await saveCatalog('update icon ' + id);
-      renderAll(); msg('uploadMsg', '上传成功：' + name, true);
+      for (var i = 0; i < pickedFiles.length; i++) {
+        var p = pickedFiles[i];
+        try {
+          var svgText = await p.file.text(), path = 'icons/' + p.id + '.svg';
+          var prev = await getFile(path);
+          msg('uploadMsg', '正在上传 ' + (i + 1) + '/' + pickedFiles.length + '：' + p.name + '…', true);
+          await putFile(path, svgText, prev ? prev.sha : undefined, 'upload icon ' + p.id);
+          var entry = { id: p.id, name: (p.name || '').trim() || p.id, type: 'svg', path: path, keywords: p.keywords || [] };
+          if (group) entry.catId = group;
+          var idx = -1;
+          catalog.icons.forEach(function (x, j) { if (x.id === p.id) idx = j; });
+          if (idx >= 0) catalog.icons[idx] = entry; else catalog.icons.push(entry);
+          ok++;
+        } catch (e) { failed.push(p.name + '（' + e.message + '）'); }
+      }
+      await saveCatalog('upload ' + ok + ' icons');
+      renderAll();
+      clearFiles();
+      var summary = '上传完成：成功 ' + ok + ' 个';
+      if (failed.length) summary += '，失败 ' + failed.length + ' 个：' + failed.join('；');
+      msg('uploadMsg', summary, failed.length === 0);
     } catch (e) { msg('uploadMsg', e.message, false); }
+    finally { el('btnUpload').disabled = false; }
   };
 
   el('btnCmp').onclick = async function () {
@@ -497,7 +1302,30 @@
     catch (e) { msg('cmpMsg', e.message, false); }
   };
 
+  function initTheme() {
+    var THEME_KEY = 'icon-swapper-theme';
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
+    function currentDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ||
+        (!document.documentElement.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    function apply(t) {
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem(THEME_KEY, t || ''); } catch (_) {}
+      el('btnTheme').textContent = currentDark() ? '☀' : '☾';
+      el('btnTheme').title = currentDark() ? '切换到亮色模式' : '切换到暗色模式';
+    }
+    apply(saved || '');
+    el('btnTheme').onclick = function () { apply(currentDark() ? 'light' : 'dark'); };
+  }
+
   loadCfg();
+  applyAuth();
+  goto('icons');
+  bindDropzone();
+  initTheme();
   updateConnection(false);
   renderStats();
 })();

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "navigation", "name": "Navigation" },
+    { "id": "actions", "name": "Actions" }
+  ]
+}
