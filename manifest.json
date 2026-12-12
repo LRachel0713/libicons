@@ -138,6 +138,14 @@
       "type": "svg",
       "path": "icons/icon-wifi.svg",
       "keywords": []
+    },
+    {
+      "id": "123",
+      "name": "12",
+      "category": "12",
+      "type": "component",
+      "componentKey": "https://www.figma.com/design/cbp6pAn5lBHf8kRw02LEPF/F%E3%80%82Icon-Library-%E5%9B%BE%E6%A0%87%E5%BA%93?node-id=3745-79&t=AFx89yvPGN30XoWq-11",
+      "keywords": []
     }
   ]
 }
