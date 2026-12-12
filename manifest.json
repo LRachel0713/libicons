@@ -54,6 +54,90 @@
         "喜欢"
       ],
       "catId": "actions"
+    },
+    {
+      "id": "icon-dark-mode",
+      "name": "icon_dark_mode",
+      "type": "svg",
+      "path": "icons/icon-dark-mode.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-dark-mode-1",
+      "name": "icon_dark_mode",
+      "type": "svg",
+      "path": "icons/icon-dark-mode-1.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-light-mode",
+      "name": "icon_light_mode",
+      "type": "svg",
+      "path": "icons/icon-light-mode.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-light-mode-1",
+      "name": "icon_light_mode",
+      "type": "svg",
+      "path": "icons/icon-light-mode-1.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-refresh",
+      "name": "icon_refresh",
+      "type": "svg",
+      "path": "icons/icon-refresh.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-set",
+      "name": "icon_set",
+      "type": "svg",
+      "path": "icons/icon-set.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-set-1",
+      "name": "icon_set-1",
+      "type": "svg",
+      "path": "icons/icon-set-1.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-set-2",
+      "name": "icon_set-2",
+      "type": "svg",
+      "path": "icons/icon-set-2.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-set-3",
+      "name": "icon_set-3",
+      "type": "svg",
+      "path": "icons/icon-set-3.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-set-4",
+      "name": "icon_set-4",
+      "type": "svg",
+      "path": "icons/icon-set-4.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-set-5",
+      "name": "icon_set-5",
+      "type": "svg",
+      "path": "icons/icon-set-5.svg",
+      "keywords": []
+    },
+    {
+      "id": "icon-wifi",
+      "name": "icon_wifi",
+      "type": "svg",
+      "path": "icons/icon-wifi.svg",
+      "keywords": []
     }
   ]
 }
